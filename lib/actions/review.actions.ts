@@ -36,3 +36,13 @@ export async function createReview(data: z.infer<typeof insertReviewSchema>) {
     return { success: false, message: String(error) };
   }
 }
+
+export async function getReviews({ productId }: { productId: string }) {
+  const data = await prisma.review.findMany({
+    where: { productId: productId },
+    include: { user: { select: { name: true } } },
+    orderBy: { createdAt: "desc" },
+  });
+
+  return { data };
+}
