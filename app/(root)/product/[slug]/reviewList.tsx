@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import ReviewForm from "./reviewForm";
+
 import { type Review } from "@/types";
 
 function ReviewList({
@@ -20,7 +22,11 @@ function ReviewList({
     <div className="space-y-4">
       {reviews.length === 0 && <div>There is no review</div>}
       {userId ? (
-        <div>Review Form</div>
+        <ReviewForm
+          userId={userId}
+          productId={productId}
+          onReviewSubmitted={() => {}}
+        />
       ) : (
         <div>
           <Link
