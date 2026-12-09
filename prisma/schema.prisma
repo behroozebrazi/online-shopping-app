@@ -24,6 +24,7 @@ model Product {
   price       Int         @default(0)
   createdAt   DateTime    @default(now())
   orderItems  OrderItem[]
+  reviews     Review[]
 }
 
 // https://authjs.dev/getting-started/adapters/prisma
@@ -43,6 +44,7 @@ model User {
   session       Session[]
   cart          Cart[]
   orders        Order[]
+  reviews       Review[]
 }
 
 // https://authjs.dev/getting-started/adapters/prisma
@@ -133,4 +135,17 @@ model OrderItem {
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
   @@id([orderId, productId])
+}
+
+// Save one user's review
+model Review {
+  id                 String   @id @default(uuid())
+  userId             String   @default(uuid())
+  productId          String   @default(uuid())
+  title              String
+  description        String
+  isVerifiedPurchase Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product            Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
 }
