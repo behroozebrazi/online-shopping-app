@@ -1,9 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+import { Calendar, User } from "lucide-react";
+
+import { getReviews } from "@/lib/actions/review.actions";
 
 import ReviewForm from "./reviewForm";
+
+import { formatDate } from "@/lib/utils";
 
 import { type Review } from "@/types";
 
@@ -18,8 +32,16 @@ function ReviewList({
 }) {
   const [reviews, setReviews] = useState<Review[]>([]);
 
+  useEffect(() => {
+    async function loadReviews() {
+      const res = await getReviews({ productId });
+      setReviews(res.data);
+    }
+  }, [productId]);
+
   async function reload() {
-    console.log("Review submitted");
+    const res = await getReviews({ productId });
+    setReviews([...res.data]);
   }
 
   return (
@@ -42,6 +64,31 @@ function ReviewList({
           for review
         </div>
       )}
+
+      <div className="flex flex-col gap-3">
+        {reviews.map((review) => (
+          <Card key={review.id}>
+            <CardHeader>
+              <div className="flex justify-between">
+                <CardTitle>{review.title}</CardTitle>
+              </div>
+              <CardDescription>{review.description}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="flex space-x-4 text-sm text-muted-foreground">
+                <div className="flex items-center">
+                  <User className="mr-1 h-3 w-3" />
+                  {review.user ? review.user.name : "User"}
+                </div>
+                <div className="flex items-center">
+                  <Calendar className="mr-1 h-3 w-3" />
+                  {formatDate(review.createdAt)}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }

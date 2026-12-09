@@ -32,11 +32,11 @@ export type Order = z.infer<typeof insertOrderSchema> & {
   isPaid: boolean;
   deliveredAt: Date | null;
   isDelivered: boolean;
-  createAt: Date;
+  createdAt: Date;
 };
 
 export type Review = z.infer<typeof insertReviewSchema> & {
   id: string;
   user?: { name: string };
-  createAt: Date;
+  createdAt: Date;
 };

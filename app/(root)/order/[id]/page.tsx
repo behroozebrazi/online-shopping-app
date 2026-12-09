@@ -42,7 +42,7 @@ async function OrderDetails({ params }: { params: Promise<{ id: string }> }) {
         },
         shippingAddress: order.shippingAddress as ShippingAddress,
         paymentMethod: order.paymentMethod as Order["paymentMethod"],
-        createAt: order.createdAt,
+        createdAt: order.createdAt,
       }}
       isAdmin={isAdmin}
     />
