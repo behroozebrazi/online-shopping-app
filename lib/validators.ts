@@ -112,3 +112,11 @@ export const updateProfileSchema = z.object({
   name: z.string(),
   email: z.string(),
 });
+
+// validation user's review
+export const insertReviewSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  productId: z.string(),
+  userId: z.string(),
+});

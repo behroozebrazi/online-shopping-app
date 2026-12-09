@@ -7,6 +7,7 @@ import {
   shippingAddressSchema,
   insertOrderSchema,
   insertOrderItemSchema,
+  insertReviewSchema,
 } from "@/lib/validators";
 
 // define a type from insertProductSchema and add id and createdAt types to it.
@@ -31,5 +32,11 @@ export type Order = z.infer<typeof insertOrderSchema> & {
   isPaid: boolean;
   deliveredAt: Date | null;
   isDelivered: boolean;
+  createAt: Date;
+};
+
+export type Review = z.infer<typeof insertReviewSchema> & {
+  id: string;
+  user?: { name: string };
   createAt: Date;
 };
