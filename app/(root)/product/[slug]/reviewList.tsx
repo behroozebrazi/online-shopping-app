@@ -18,6 +18,10 @@ function ReviewList({
 }) {
   const [reviews, setReviews] = useState<Review[]>([]);
 
+  async function reload() {
+    console.log("Review submitted");
+  }
+
   return (
     <div className="space-y-4">
       {reviews.length === 0 && <div>There is no review</div>}
@@ -25,7 +29,7 @@ function ReviewList({
         <ReviewForm
           userId={userId}
           productId={productId}
-          onReviewSubmitted={() => {}}
+          onReviewSubmitted={reload}
         />
       ) : (
         <div>

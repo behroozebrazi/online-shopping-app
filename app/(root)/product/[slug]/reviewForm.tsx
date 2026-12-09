@@ -24,6 +24,8 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 
+import { createReview } from "@/lib/actions/review.actions";
+
 import { insertReviewSchema } from "@/lib/validators";
 import { reviewFormDefaultValues } from "@/lib/constants";
 
@@ -36,7 +38,7 @@ function ReviewForm({
 }: {
   userId: string;
   productId: string;
-  onReviewSubmitted?: () => void;
+  onReviewSubmitted: () => void;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -46,14 +48,16 @@ function ReviewForm({
   });
 
   async function handleOpenForm() {
+    form.setValue("userId", userId);
+    form.setValue("productId", productId);
     setOpen(true);
   }
 
-  const onSubmit: SubmitHandler<ReviewFormValues> = async (values) => {
-    // TODO: submit review (values + userId + productId), then:
-    // onReviewSubmitted?.();
-    // setOpen(false);
-  };
+  async function onSubmit(values: z.infer<typeof insertReviewSchema>) {
+    await createReview({ ...values, productId });
+    onReviewSubmitted();
+    setOpen(false);
+  }
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
