@@ -37,6 +37,7 @@ function ReviewList({
       const res = await getReviews({ productId });
       setReviews(res.data);
     }
+    loadReviews();
   }, [productId]);
 
   async function reload() {

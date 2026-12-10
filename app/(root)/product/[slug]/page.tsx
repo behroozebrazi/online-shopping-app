@@ -60,6 +60,7 @@ async function ProductDetails({
               className="min-h-[300px] object-cover object-center"
               width={1000}
               height={1000}
+              loading="eager"
             />
           </div>
 
@@ -119,7 +120,7 @@ async function ProductDetails({
       </section>
 
       <section className="mt-10">
-        <h2 className="font-bold">Users review</h2>
+        <h2 className="font-bold mb-3">Users review</h2>
         <ReviewList
           userId={userId || ""}
           productId={product.id || ""}
