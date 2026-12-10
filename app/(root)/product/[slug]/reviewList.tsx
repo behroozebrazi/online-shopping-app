@@ -17,6 +17,8 @@ import { getReviews } from "@/lib/actions/review.actions";
 
 import ReviewForm from "./reviewForm";
 
+import ReviewSummary from "./reviewSummary";
+
 import { formatDate } from "@/lib/utils";
 
 import { type Review } from "@/types";
@@ -47,6 +49,8 @@ function ReviewList({
 
   return (
     <div className="space-y-4">
+      {reviews.length > 0 && <ReviewSummary productId={productId} />}
+
       {reviews.length === 0 && <div>There is no review</div>}
       {userId ? (
         <ReviewForm
