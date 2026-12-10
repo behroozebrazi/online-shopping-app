@@ -4,6 +4,9 @@ import { revalidatePath } from "next/cache";
 
 import { z } from "zod";
 
+import { generateText } from "ai";
+import { createOpenAI } from "@ai-sdk/openai";
+
 import { prisma } from "../../lib/prisma";
 
 import { auth } from "@/auth";
@@ -45,4 +48,45 @@ export async function getReviews({ productId }: { productId: string }) {
   });
 
   return { data };
+}
+
+export async function generateReviewSummery({
+  productId,
+}: {
+  productId: string;
+}) {
+  try {
+    const reviews = await prisma.review.findMany({
+      where: { productId: productId },
+      include: { user: { select: { name: true } } },
+      orderBy: { createdAt: "desc" },
+    });
+
+    if (reviews.length === 0)
+      return {
+        success: false,
+        message: "No review has been written.",
+        summary: "",
+      };
+
+    const reviewText = reviews
+      .map(
+        (review, index) =>
+          `User ${index}\nTitle: ${review.title}\nDescription: ${review.description}\n`,
+      )
+      .join("\n");
+
+    // create a client for OpenAI
+    const openAI = createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+    // creata prompt
+    const { text } = await generateText({
+      model: openAI("gpt-6-astra"),
+      prompt: `Summarize these descriptions, and find Cons and Pros: \n${reviewText}`,
+    });
+
+    return { success: true, message: "Summary was done.", summary: text };
+  } catch (error) {
+    return { success: false, message: String(error), summary: "" };
+  }
 }
