@@ -169,3 +169,11 @@ npm install recharts
 // Turns strings like product names or titles into URL-friendly slugs
 https://www.npmjs.com/package/slugify
 npm install slugify
+
+// A unified TypeScript SDK for building AI apps with modern streaming, fallbacks, and multi-model
+// support—powered by Vercel
+https://ai-sdk.dev/
+https://ai-sdk.dev/providers/ai-sdk-providers
+npm install ai
+// ChatGPT
+npm install ai @ai-sdk/openai
