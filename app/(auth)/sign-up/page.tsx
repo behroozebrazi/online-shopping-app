@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { redirect } from "next/navigation";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,9 +8,17 @@ import { auth } from "@/auth";
 
 import SignUpForm from "./signUpForm";
 
-async function SignUpPage(props: {
-  searchParams: Promise<{ callbackUrl: string }>;
-}) {
+type SignUpPageProps = { searchParams: Promise<{ callbackUrl?: string }> };
+
+function SignUpPage(props: SignUpPageProps) {
+  return (
+    <Suspense fallback={<p className="w-full text-center">Loading...</p>}>
+      <SignUpContent searchParams={props.searchParams} />
+    </Suspense>
+  );
+}
+
+async function SignUpContent(props: SignUpPageProps) {
   const session = await auth();
 
   const { callbackUrl } = await props.searchParams;
