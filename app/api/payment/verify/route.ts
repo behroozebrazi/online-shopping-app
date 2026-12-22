@@ -5,7 +5,8 @@ import ZarinpalCheckout from "zarinpal-checkout";
 import { prisma } from "@/lib/prisma";
 
 // this is a code from a bank or a payment portal provider
-const ZARINPAL_MERCHANT_ID = "TEST";
+const ZARINPAL_MERCHANT_ID =
+  process.env.ZARINPAL_MERCHANT_ID || "00000000-0000-0000-0000-000000000000"; // sandbox placeholder
 
 const zarinpal = ZarinpalCheckout.create(ZARINPAL_MERCHANT_ID, true);
 
@@ -18,13 +19,17 @@ export async function GET(req: NextRequest) {
     const orderId = searchParams.get("orderId");
 
     if (!authority || !orderId) {
-      return NextResponse.redirect("/payment-success?status=error");
+      return NextResponse.redirect(
+        new URL("/payment-success?status=error", req.url),
+      );
     }
 
     const order = await prisma.order.findFirst({ where: { id: orderId } });
 
     if (!order) {
-      return NextResponse.redirect("/payment-success?status=notfound");
+      return NextResponse.redirect(
+        new URL("/payment-success?status=notfound", req.url),
+      );
     }
 
     if (status === "OK") {
@@ -47,14 +52,22 @@ export async function GET(req: NextRequest) {
           },
         });
 
-        return NextResponse.redirect("/payment-success?status=ok");
+        return NextResponse.redirect(
+          new URL("/payment-success?status=ok", req.url),
+        );
       } else {
-        return NextResponse.redirect("/payment-success?status=faild");
+        return NextResponse.redirect(
+          new URL("/payment-success?status=failed", req.url),
+        );
       }
     } else {
-      return NextResponse.redirect("/payment-success?status=canceled");
+      return NextResponse.redirect(
+        new URL("/payment-success?status=canceled", req.url),
+      );
     }
   } catch (error) {
-    return NextResponse.redirect("/payment-success?status=error");
+    return NextResponse.redirect(
+      new URL(`/payment-success?status=${error}`, req.url),
+    );
   }
 }
