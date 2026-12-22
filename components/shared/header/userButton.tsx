@@ -44,6 +44,19 @@ async function UserButton() {
         />
 
         <DropdownMenuContent className="w-56" align="end">
+          <DropdownMenuItem render={<Link href="/user/profile" />}>
+            Profile
+          </DropdownMenuItem>
+          <DropdownMenuItem render={<Link href="/user/orders" />}>
+            My Orders
+          </DropdownMenuItem>
+
+          {session.user?.role === "admin" && (
+            <DropdownMenuItem render={<Link href="/admin/overview" />}>
+              Admin Dashboard
+            </DropdownMenuItem>
+          )}
+
           <DropdownMenuItem className="p-0 mb-1">
             <form action={signOutUser} className="w-full">
               <Button
