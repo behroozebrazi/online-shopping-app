@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { redirect } from "next/navigation";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,9 +8,17 @@ import { auth } from "@/auth";
 
 import OtpForm from "./OtpForm";
 
-async function SignInPage(props: {
-  searchParams: Promise<{ callbackUrl: string }>;
-}) {
+type OtpPageProps = { searchParams: Promise<{ callbackUrl?: string }> };
+
+function OtpPage(props: OtpPageProps) {
+  return (
+    <Suspense fallback={<p className="w-full text-center">Loading...</p>}>
+      <OtpContent searchParams={props.searchParams} />
+    </Suspense>
+  );
+}
+
+async function OtpContent(props: OtpPageProps) {
   const { callbackUrl } = await props.searchParams;
 
   // create a session
@@ -33,4 +43,4 @@ async function SignInPage(props: {
   );
 }
 
-export default SignInPage;
+export default OtpPage;
