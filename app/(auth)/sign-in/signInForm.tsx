@@ -18,7 +18,7 @@ function SignInForm() {
 
   const searchParams = useSearchParams();
 
-  const callbackUrl = searchParams.get("callback") || "/";
+  const callbackUrl = searchParams.get("callbackUrl") || "/";
 
   return (
     <>
@@ -64,6 +64,10 @@ function SignInForm() {
 
           <div className="text-sm text-center">
             <Link href="/sign-up">Register</Link>
+          </div>
+
+          <div className="text-sm text-center">
+            <Link href="/otp">Sign in with mobile number</Link>
           </div>
         </div>
       </form>
