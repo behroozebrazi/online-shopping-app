@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+
 import { connection } from "next/server";
 
 import Link from "next/link";
@@ -16,7 +17,7 @@ import {
 
 import { auth } from "@/auth";
 
-type SignInPageProps = { searchParams: Promise<{ callback?: string }> };
+type SignInPageProps = { searchParams: Promise<{ callbackUrl?: string }> };
 
 async function SignInPage(props: SignInPageProps) {
   return (
@@ -35,12 +36,12 @@ async function SignInPage(props: SignInPageProps) {
 async function SignInContent({ searchParams }: SignInPageProps) {
   await connection();
 
-  const { callback } = await searchParams;
+  const { callbackUrl } = await searchParams;
 
   const session = await auth();
 
   if (session) {
-    return redirect(callback || "/");
+    return redirect(callbackUrl || "/");
   }
 
   return (
