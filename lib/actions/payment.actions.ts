@@ -2,12 +2,11 @@
 
 import ZarinpalCheckout from "zarinpal-checkout";
 
-import { prisma } from "@/lib/prisma";
-
 import { getOrderById } from "./order.actions";
 
 // this is a code from a bank or a payment portal provider
-const ZARINPAL_MERCHANT_ID = "TEST";
+const ZARINPAL_MERCHANT_ID =
+  process.env.ZARINPAL_MERCHANT_ID || "00000000-0000-0000-0000-000000000000"; // sandbox placeholder
 
 const ZARINPAL_CALLBACK_URL = process.env.NEXT_PUBLIC_BASE_URL
   ? `${process.env.NEXT_PUBLIC_BASE_URL}/api/payment/verify`
@@ -36,7 +35,7 @@ export async function requestZarinpalPayment(
 
     const response = await zarinpal.PaymentRequest({
       Amount: amount,
-      CallbackURL: ZARINPAL_CALLBACK_URL + `?orderIDd=${order.id}`,
+      CallbackURL: ZARINPAL_CALLBACK_URL + `?orderId=${order.id}`,
       Description: description,
       Email: email,
       Mobile: mobile,
