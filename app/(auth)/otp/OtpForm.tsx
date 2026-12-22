@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useState, type FormEvent } from "react";
 
@@ -18,6 +19,7 @@ function OtpForm() {
   const [userCode, setUserCode] = useState("");
   const [error, setError] = useState(false);
 
+  //
   async function checkMobile(phone: string) {
     setLoginInProgress(true);
 
@@ -47,7 +49,7 @@ function OtpForm() {
       setError(true);
       return null;
     }
-    await signIn("mobile-login", { mobile: mobile, callbackUrl: "/" });
+    await signIn("mobile-name", { mobile: mobile, callbackUrl: "/" });
   }
 
   //
@@ -107,6 +109,10 @@ function OtpForm() {
               <span>The code is wrong</span>
             </div>
           )}
+
+          <div className="text-sm text-center">
+            <Link href="/sign-in">Sign in with email</Link>
+          </div>
         </div>
       </form>
     </>
