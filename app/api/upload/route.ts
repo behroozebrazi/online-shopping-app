@@ -3,8 +3,6 @@ import { NextResponse } from "next/server";
 import path from "path";
 import fs from "fs";
 
-export const runtime = "nodejs";
-
 function ensureUploadDir(): string {
   const uploadDir = path.join(process.cwd(), "public", "uploads", "products");
   if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
@@ -37,6 +35,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ url: publicUrl });
   } catch (error) {
-    return NextResponse.json({ message: "Upload failed!" });
+    return NextResponse.json({ message: `Upload failed!\n${error}` });
   }
 }
