@@ -66,8 +66,8 @@ export async function getAllProducts({
         : sort === "highest"
           ? { price: "desc" }
           : { createdAt: "desc" },
-    skip: (page - 1) * 12,
-    take: 12,
+    skip: (page - 1) * limit,
+    take: limit,
   });
 
   const dataCount = await prisma.product.count({
