@@ -1,179 +1,122 @@
-// Next Project Libraries ==>>
-https://nextjs.org/
-npx create-next-app@latest online-shopping-app
+# Online Shopping App
 
-// Fonts ==>>
-https://rastikerdar.github.io/vazirmatn/
-Vazirmatn[wght].woff2
+A full-stack e-commerce application built with **Next.js 16**, **React 19**, **TypeScript**, and **Prisma 7**. It covers the shopping journey from product discovery to checkout, plus an admin dashboard for managing the store.
 
-// Components ==>>
-https://tailwindcss.com/
-https://ui.shadcn.com/
-https://ui.shadcn.com/docs/components
-npx shadcn@latest init
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-- https://ui.shadcn.com/docs/components/base/button -> Button
-  npx shadcn@latest add button
-- https://ui.shadcn.com/docs/components/base/dropdown-menu -> Dropdown Menu
-  npx shadcn@latest add dropdown-menu
-- https://ui.shadcn.com/docs/components/base/card -> Card
-  npx shadcn@latest add card
-- https://ui.shadcn.com/docs/components/base/badge
-  npx shadcn@latest add badge
-- https://ui.shadcn.com/docs/components/base/input
-  npx shadcn@latest add input
-- https://ui.shadcn.com/docs/components/base/label
-  npx shadcn@latest add label
-- https://ui.shadcn.com/docs/components/base/skeleton
-  npx shadcn@latest add skeleton
-- https://ui.shadcn.com/docs/components/base/table
-  npx shadcn@latest add table
-- https://ui.shadcn.com/docs/forms
-  https://ui.shadcn.com/docs/forms/react-hook-form
-  https://ui.shadcn.com/docs/components/base/field
-  npx shadcn@latest add field
-- https://ui.shadcn.com/docs/components/base/radio-group
-  npx shadcn@latest add radio-group
-- https://ui.shadcn.com/docs/components/base/badge
-  npx shadcn@latest add badge
-- https://ui.shadcn.com/docs/components/base/alert-dialog
-  npx shadcn@latest add alert-dialog
-- https://ui.shadcn.com/docs/components/base/dialog
-  npx shadcn@latest add dialog
-- https://ui.shadcn.com/docs/components/base/textarea
-  npx shadcn@latest add textarea
-- https://ui.shadcn.com/docs/components/base/checkbox
-  npx shadcn@latest add checkbox
-- https://ui.shadcn.com/docs/components/base/select
-  npx shadcn@latest add select
+## Features
 
-// Icons ==>>
-https://lucide.dev/
-https://lucide.dev/guide/react/
-npm install lucide-react
+**Shopping**
+- Product catalog with search, category and price filters, price sorting, and pagination
+- Persistent cart for guests, tracked with an HTTP-only cookie
+- Multi-step checkout: shipping, payment method, order review
+- Online payment through the Zarinpal gateway (sandbox), and Cash on Delivery
+- Order history and profile management
+- Product reviews with AI-generated summaries of pros and cons (OpenAI via the Vercel AI SDK)
 
-// Light / Dark / System Modes
-https://www.npmjs.com/package/next-themes
-npm install next-themes
+**Administration**
+- Dashboard with order, product, user, and sales metrics, including a monthly sales chart
+- Product, order, and user management, with product image upload
 
-// Prisma ==>>
-https://www.prisma.io/docs/orm/v7
-https://www.prisma.io/docs/orm/v7/prisma-schema/overview
-https://www.prisma.io/docs/v7/prisma-orm/quickstart/sqlite
+**Platform**
+- Authentication with Auth.js: email and password (bcrypt hashing), plus a prototype mobile one-time-code flow
+- Schema validation with Zod and forms with React Hook Form
+- Light, dark, and system themes
 
-1. Install Prisma in the project
-   npm install prisma@prev @types/node @types/better-sqlite3 -D
-   npm install @prisma/client@7 @prisma/adapter-better-sqlite3 dotenv
-   npx prisma
-   npx prisma init --datasource-provider sqlite --output ../generated/prisma
-2. Create your first migration to set up the database tables
-   . It deletes the previous tables and set up a new ones
-   npx prisma migrate dev --name init
-3. Generate the Prisma Client API after any changes in /prisma/schema.prisma
-   . It generates new API's Client to connect to the database (SQLite)
-   npx prisma generate
-4. Instantiate Prisma Client
-   . Pass an instance of the Prisma ORM driver adapter to the PrismaClient constructor
-   /lib/prisma.ts
-   import "dotenv/config";
-   import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-   import { PrismaClient } from "../generated/prisma/client";
-   const connectionString = `${process.env.DATABASE_URL}`;
-   const adapter = new PrismaBetterSqlite3({ url: connectionString });
-   const prisma = new PrismaClient({ adapter });
-   export { prisma };
-5. Seed the database from a local file such as ./data/products.ts and ./data/users.ts
-   . npx tsx ./data/seed.ts
-6. npx prisma generate
-   npx prisma migrate dev --name add_user
+## Tech Stack
 
-// Actions ==> work with database
-. actions functions run on server side -> "use server"
-. ./lib/actions/product.actions.ts
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Server Components, Server Actions) |
+| Language | TypeScript |
+| UI | React 19, Tailwind CSS 4, shadcn/ui, Lucide, Recharts |
+| Database | SQLite with Prisma 7 (`better-sqlite3` adapter) |
+| Authentication | Auth.js (NextAuth v5 beta), JWT sessions |
+| Payments | Zarinpal |
+| AI | Vercel AI SDK, OpenAI |
 
-// Zod ==>
-. TypeScript-first schema validation with static type inference. Define modals & Define data structure
-.. form inputs & API and backend validation
-https://zod.dev/
-npm install zod
-. ./lib/validators.ts
-. ./types/index.ts
-https://zod.dev/basics
-https://zod.dev/api
+## Architecture
 
-// bcrypt ==>
-https://www.npmjs.com/package/bcryptjs
-npm install bcryptjs
-npm install --save-dev @types/bcryptjs
+```text
+app/            Routes: storefront, auth, user, admin, and API handlers
+components/     Shared, admin, and UI components
+lib/actions/    Server Actions (products, cart, orders, users, reviews, payments)
+lib/            Validators, constants, utilities, Prisma client
+prisma/         Database schema and migrations
+data/           Seed data
+```
 
-// Authentication for the Web ==> Auth.js and add Modals
-https://authjs.dev/
-https://authjs.dev/getting-started
-https://authjs.dev/getting-started/installation
-https://authjs.dev/getting-started/adapters/prisma
-. Naming Conventions -> schema.prisma --> ./prisma/schema.prisma
-npx prisma generate
-npx prisma migrate dev --name add_user_based_tables
+Pages read data through Server Components, and changes go through Server Actions. API route handlers are used for authentication, image upload, and payment verification.
 
-// Authentication for Next.js
-https://authjs.dev/getting-started/installation?framework=Next.js
+The data model includes users, products, carts, orders, order items, and reviews.
 
-1. npm install next-auth@beta
-   npm install next-auth@beta --legacy-peer-deps
-2. Adaptor Prisma for Authjs:
-   npm install @auth/prisma-adapter
-3. Generate a key and add 3 lines to .env file:
-   openssl rand -base64 32
-   Modify file .env with:
-   NEXTAUTH_SECRET="EK+db8siA22aCf07tMfe4WpXi4YwdNVM2fPqH3ZBWMA="
-   NEXTAUTH_URL=http://localhost:3000
-   NEXTAUTH_URL_INTERNAL=http://localhost:3000
-4. Config authentication in Next.js:
-   Create ./auth.ts in root
-   Create app/api/auth/[...nextauth]/route.ts in root
+## Getting Started
 
-// Adding data to app and database:
+### Prerequisites
 
-- update prisma/schema.prisma
-- update lib/validators.ts
-- update lib/actions/...
-- update UI form
+- Node.js 20.19 or later
+- npm
 
-//
-npm install axios
-// ./lib/actions/otp.actions.ts
+### Installation
 
-// Adding card and card item to the app
+```bash
+git clone https://github.com/behroozebrazi/online-shopping-app.git
+cd online-shopping-app
+npm install
+```
 
-- => update {cartItemSchema, insertCartSchema} -> lib/validators.ts
-- => update {CartItem, Cart} -> types/index.ts
-- => update database {} -> prisma/schema.prisma
-- npx prisma generate
-- npx prisma migrate dev --name add_cart
-- => add action {} -> lib/actions/cart.actions.ts
-- => add cart component -> components/shared/product/addToCart.tsx
+### Environment Variables
 
-// React Hook Form
-npm install react-hook-form @hookform/resolvers
-npm install react-hook-form @hookform/resolvers zod
+Create a `.env` file in the project root:
 
-// Zarinpal Checkout
-npm install zarinpal-checkout @types/zarinpal-checkout
+```env
+DATABASE_URL="file:./dev.db"
+AUTH_SECRET="<generate with: openssl rand -base64 32>"
+NEXT_PUBLIC_BASE_URL="http://localhost:3000"
 
-// Extract and Manipulate url
-npm install query-string
+# Optional
+ZARINPAL_MERCHANT_ID="<your merchant id>"
+OPENAI_API_KEY="<your api key>"
+PAGE_SIZE=8
+```
 
-// Chart
-npm install recharts
+### Database Setup
 
-// Turns strings like product names or titles into URL-friendly slugs
-https://www.npmjs.com/package/slugify
-npm install slugify
+```bash
+npx prisma generate --config prisma7.config.ts
+npx prisma migrate deploy --config prisma7.config.ts
+npx tsx --env-file=.env data/seed.ts
+```
 
-// A unified TypeScript SDK for building AI apps with modern streaming, fallbacks, and multi-model
-// support—powered by Vercel
-https://ai-sdk.dev/
-https://ai-sdk.dev/providers/ai-sdk-providers
-npm install ai
-// ChatGPT
-npm install ai @ai-sdk/openai
+> The seed script replaces existing products and users with demo data. Use it only for local development.
+
+### Run
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Demo account credentials are defined in `data/users.ts`.
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Run the production build |
+| `npm run lint` | Run ESLint |
+
+## Roadmap
+
+- Server-side one-time-code delivery and verification through an SMS provider
+- Stronger authorization checks on Server Actions and API routes
+- Automated tests and a CI pipeline
+- PostgreSQL and cloud image storage for production deployment
+
+## Author
+
+**Behrooz Ebrazi**<br>
+B.S. Electrical Engineering & Computer Science, UC Berkeley
