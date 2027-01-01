@@ -18,6 +18,14 @@ A full-stack e-commerce application built with **Next.js 16**, **React 19**, **T
 | ------------------------------------------- | ---------------------------------------------- |
 | ![Shopping cart](docs/screenshots/cart.png) | ![Admin dashboard](docs/screenshots/admin.png) |
 
+| Search                                    | Shipping                                       |
+| ----------------------------------------- | ---------------------------------------------- |
+| ![Home page](docs/screenshots/search.png) | ![Product page](docs/screenshots/shipping.png) |
+
+| Product management                                        | Order review                                          |
+| --------------------------------------------------------- | ----------------------------------------------------- |
+| ![Shopping cart](docs/screenshots/product_management.png) | ![Admin dashboard](docs/screenshots/order_review.png) |
+
 ## Features
 
 **Shopping**
