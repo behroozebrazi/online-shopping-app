@@ -8,9 +8,20 @@ A full-stack e-commerce application built with **Next.js 16**, **React 19**, **T
 ![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
+## Screenshots
+
+| Home                                    | Product                                       |
+| --------------------------------------- | --------------------------------------------- |
+| ![Home page](docs/screenshots/home.png) | ![Product page](docs/screenshots/product.png) |
+
+| Cart                                        | Admin dashboard                                |
+| ------------------------------------------- | ---------------------------------------------- |
+| ![Shopping cart](docs/screenshots/cart.png) | ![Admin dashboard](docs/screenshots/admin.png) |
+
 ## Features
 
 **Shopping**
+
 - Product catalog with search, category and price filters, price sorting, and pagination
 - Persistent cart for guests, tracked with an HTTP-only cookie
 - Multi-step checkout: shipping, payment method, order review
@@ -19,25 +30,27 @@ A full-stack e-commerce application built with **Next.js 16**, **React 19**, **T
 - Product reviews with AI-generated summaries of pros and cons (OpenAI via the Vercel AI SDK)
 
 **Administration**
+
 - Dashboard with order, product, user, and sales metrics, including a monthly sales chart
 - Product, order, and user management, with product image upload
 
 **Platform**
+
 - Authentication with Auth.js: email and password (bcrypt hashing), plus a prototype mobile one-time-code flow
 - Schema validation with Zod and forms with React Hook Form
 - Light, dark, and system themes
 
 ## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| Framework | Next.js 16 (App Router, Server Components, Server Actions) |
-| Language | TypeScript |
-| UI | React 19, Tailwind CSS 4, shadcn/ui, Lucide, Recharts |
-| Database | SQLite with Prisma 7 (`better-sqlite3` adapter) |
-| Authentication | Auth.js (NextAuth v5 beta), JWT sessions |
-| Payments | Zarinpal |
-| AI | Vercel AI SDK, OpenAI |
+| Layer          | Technology                                                 |
+| -------------- | ---------------------------------------------------------- |
+| Framework      | Next.js 16 (App Router, Server Components, Server Actions) |
+| Language       | TypeScript                                                 |
+| UI             | React 19, Tailwind CSS 4, shadcn/ui, Lucide, Recharts      |
+| Database       | SQLite with Prisma 7 (`better-sqlite3` adapter)            |
+| Authentication | Auth.js (NextAuth v5 beta), JWT sessions                   |
+| Payments       | Zarinpal                                                   |
+| AI             | Vercel AI SDK, OpenAI                                      |
 
 ## Architecture
 
@@ -102,12 +115,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Demo account credentials are defined in `data/users.ts`.
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm start` | Run the production build |
-| `npm run lint` | Run ESLint |
+| Command         | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm run build` | Create a production build    |
+| `npm start`     | Run the production build     |
+| `npm run lint`  | Run ESLint                   |
 
 ## Roadmap
 
